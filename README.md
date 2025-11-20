@@ -8,17 +8,7 @@ Professional trading strategy platform with React + Vite frontend and Express + 
 ```bash
 npm run install:all
 ```
-
-**2. Setup Environment Variables**
-```bash
-# Copy example files
-cp backend/.env.example backend/.env
-cp frontend/.env.example frontend/.env
-
-# Edit backend/.env with your Supabase credentials
-```
-
-**3. Start the Application**
+**2. Start the Application**
 ```bash
 # Terminal 1 - Start Backend
 npm start
@@ -26,11 +16,6 @@ npm start
 # Terminal 2 - Start Frontend
 npm run start:frontend
 ```
-
-That's it! 🎉
-
-📖 **For detailed setup instructions, see [QUICK_START.md](QUICK_START.md)**
-
 ---
 
 ## Requirements
