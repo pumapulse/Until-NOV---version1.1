@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { supabase } from '../config/supabase.js';
+const { z } = require('zod');
+const { supabase } = require('../config/supabase');
 
 const createDiscussionSchema = z.object({
   title: z.string().min(5),
@@ -11,7 +11,7 @@ const createReplySchema = z.object({
   content: z.string().min(1),
 });
 
-export const getAllDiscussions = async (req, res) => {
+const getAllDiscussions = async (req, res) => {
   try {
     const { data: discussions, error } = await supabase
       .from('discussions')
@@ -31,7 +31,7 @@ export const getAllDiscussions = async (req, res) => {
   }
 };
 
-export const getDiscussionById = async (req, res) => {
+const getDiscussionById = async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -63,7 +63,7 @@ export const getDiscussionById = async (req, res) => {
   }
 };
 
-export const createDiscussion = async (req, res) => {
+const createDiscussion = async (req, res) => {
   try {
     const { title, content, category } = createDiscussionSchema.parse(req.body);
 
@@ -98,7 +98,7 @@ export const createDiscussion = async (req, res) => {
   }
 };
 
-export const createReply = async (req, res) => {
+const createReply = async (req, res) => {
   try {
     const { id } = req.params;
     const { content } = createReplySchema.parse(req.body);
@@ -132,7 +132,7 @@ export const createReply = async (req, res) => {
   }
 };
 
-export const likeDiscussion = async (req, res) => {
+const likeDiscussion = async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -189,4 +189,12 @@ export const likeDiscussion = async (req, res) => {
     console.error('Like discussion error:', error);
     res.status(500).json({ error: 'Failed to like discussion' });
   }
+};
+
+module.exports = {
+  getAllDiscussions,
+  getDiscussionById,
+  createDiscussion,
+  createReply,
+  likeDiscussion
 };

@@ -1,7 +1,7 @@
-import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
-import { z } from 'zod';
-import { supabase } from '../config/supabase.js';
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+const { z } = require('zod');
+const { supabase } = require('../config/supabase');
 
 const signupSchema = z.object({
   email: z.string().email(),
@@ -14,7 +14,7 @@ const loginSchema = z.object({
   password: z.string()
 });
 
-export const signup = async (req, res) => {
+const signup = async (req, res) => {
   try {
     const { email, password, name } = signupSchema.parse(req.body);
 
@@ -64,7 +64,7 @@ export const signup = async (req, res) => {
   }
 };
 
-export const login = async (req, res) => {
+const login = async (req, res) => {
   try {
     const { email, password } = loginSchema.parse(req.body);
 
@@ -108,7 +108,7 @@ export const login = async (req, res) => {
   }
 };
 
-export const getProfile = async (req, res) => {
+const getProfile = async (req, res) => {
   try {
     const { data: user, error } = await supabase
       .from('users')
@@ -126,3 +126,5 @@ export const getProfile = async (req, res) => {
     res.status(500).json({ error: 'Failed to get profile' });
   }
 };
+
+module.exports = { signup, login, getProfile };

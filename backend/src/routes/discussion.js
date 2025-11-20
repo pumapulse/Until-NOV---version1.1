@@ -1,12 +1,12 @@
-import { Router } from 'express';
-import {
+const { Router } = require('express');
+const {
   getAllDiscussions,
   getDiscussionById,
   createDiscussion,
   createReply,
   likeDiscussion,
-} from '../controllers/discussionController.js';
-import { authenticate } from '../middleware/auth.js';
+} = require('../controllers/discussionController');
+const { authenticate } = require('../middleware/auth');
 
 const router = Router();
 
@@ -16,4 +16,4 @@ router.post('/', authenticate, createDiscussion);
 router.post('/:id/replies', authenticate, createReply);
 router.post('/:id/like', authenticate, likeDiscussion);
 
-export default router;
+module.exports = router;

@@ -1,6 +1,6 @@
-import { supabase } from '../config/supabase.js';
+const { supabase } = require('../config/supabase');
 
-export const getAllStrategies = async (req, res) => {
+const getAllStrategies = async (req, res) => {
   try {
     const { data: strategies, error } = await supabase
       .from('strategies')
@@ -16,7 +16,7 @@ export const getAllStrategies = async (req, res) => {
   }
 };
 
-export const getStrategyById = async (req, res) => {
+const getStrategyById = async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -35,7 +35,7 @@ export const getStrategyById = async (req, res) => {
   }
 };
 
-export const createStrategy = async (req, res) => {
+const createStrategy = async (req, res) => {
   try {
     const strategyData = req.body;
 
@@ -57,7 +57,7 @@ export const createStrategy = async (req, res) => {
   }
 };
 
-export const updateStrategy = async (req, res) => {
+const updateStrategy = async (req, res) => {
   try {
     const { id } = req.params;
     const strategyData = req.body;
@@ -79,4 +79,11 @@ export const updateStrategy = async (req, res) => {
     console.error('Update strategy error:', error);
     res.status(500).json({ error: 'Failed to update strategy' });
   }
+};
+
+module.exports = {
+  getAllStrategies,
+  getStrategyById,
+  createStrategy,
+  updateStrategy
 };

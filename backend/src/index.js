@@ -1,12 +1,11 @@
-import dotenv from 'dotenv';
-dotenv.config();
+require('dotenv').config();
 
-import express from 'express';
-import cors from 'cors';
-import authRoutes from './routes/auth.js';
-import discussionRoutes from './routes/discussion.js';
-import strategyRoutes from './routes/strategy.js';
-import { errorHandler } from './middleware/errorHandler.js';
+const express = require('express');
+const cors = require('cors');
+const authRoutes = require('./routes/auth');
+const discussionRoutes = require('./routes/discussion');
+const strategyRoutes = require('./routes/strategy');
+const { errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
 const PORT = process.env.PORT || 3001;

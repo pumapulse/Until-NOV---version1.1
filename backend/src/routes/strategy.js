@@ -1,10 +1,10 @@
-import { Router } from 'express';
-import {
+const { Router } = require('express');
+const {
   getAllStrategies,
   getStrategyById,
   createStrategy,
   updateStrategy,
-} from '../controllers/strategyController.js';
+} = require('../controllers/strategyController');
 
 const router = Router();
 
@@ -13,4 +13,4 @@ router.get('/:id', getStrategyById);
 router.post('/', createStrategy);
 router.put('/:id', updateStrategy);
 
-export default router;
+module.exports = router;
